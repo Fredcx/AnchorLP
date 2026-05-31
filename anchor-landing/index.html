@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anchor — Calma e Ansiedade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* DESIGN SYSTEM & TOKENS DE CORES */
+        :root {
+            --bg-color: #0D161F;
+            --bg-gradient: linear-gradient(135deg, #0D161F 0%, #172430 100%);
+            --card-color: rgba(28, 43, 58, 0.45);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #FFFFFF;
+            --text-secondary: #90A4AE;
+            --primary: #546E7A;
+            --primary-light: #78909C;
+            --accent-lavanda: #E1BEE7;
+            --accent-peach: #FFCCBC;
+            --accent-teal: #80CBC4;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-color);
+            background-image: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        /* CONTAINER GLOBAL */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER & NAVEGAÇÃO */
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 22, 31, 0.7);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #B0BEC5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--text-main);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 80px 0;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: center;
+            flex-direction: column;
+        }
+
+        .tagline {
+            display: inline-block;
+            background: rgba(84, 110, 122, 0.15);
+            border: 1px solid rgba(84, 110, 122, 0.3);
+            color: var(--accent-teal);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            align-self: flex-start;
+        }
+
+        .hero-title {
+            font-size: 54px;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #CFD8DC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 28px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--bg-color);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 255, 255, 0.18);
+        }
+
+        .btn-secondary {
+            background: var(--card-color);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(28, 43, 58, 0.7);
+            transform: translateY(-2px);
+        }
+
+        /* HERO RIGHT (MOCKUP VISUAL) */
+        .hero-right {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mockup-container {
+            width: 320px;
+            height: 600px;
+            background: #1C2B3A;
+            border-radius: 40px;
+            border: 12px solid #070D14;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-image: radial-gradient(circle at top, #1E384D 0%, #0D161F 100%);
+        }
+
+        .mockup-icon {
+            width: 110px;
+            height: 110px;
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+            margin-bottom: 24px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .mockup-title {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .mockup-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            text-align: center;
+            padding: 0 24px;
+        }
+
+        /* FLOATING CARDS EXECUTIVOS */
+        .floating-card {
+            position: absolute;
+            background: rgba(28, 43, 58, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+            animation: float-slow 8s ease-in-out infinite;
+        }
+
+        .float-card-1 {
+            top: 20%;
+            left: -30px;
+        }
+
+        .float-card-2 {
+            bottom: 20%;
+            right: -30px;
+            animation-delay: 2s;
+        }
+
+        .floating-card-icon {
+            font-size: 24px;
+        }
+
+        .floating-card-text {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* SECTION FEATURES */
+        .features {
+            padding: 100px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #B0BEC5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(28, 43, 58, 0.65);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .feature-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+
+        .fib-1 { background: rgba(128, 203, 196, 0.15); color: var(--accent-teal); }
+        .fib-2 { background: rgba(225, 190, 231, 0.15); color: var(--accent-lavanda); }
+        .fib-3 { background: rgba(255, 204, 188, 0.15); color: var(--accent-peach); }
+        .fib-4 { background: rgba(120, 144, 156, 0.15); color: var(--primary-light); }
+
+        .feature-title {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .feature-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+            background: rgba(13, 22, 31, 0.9);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .copyright-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* MODAIS INTERATIVOS (LEGAL TERMS) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(7, 13, 20, 0.85);
+            backdrop-filter: blur(16px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: #131E2A;
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 24px;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 28px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-main);
+        }
+
+        .modal-body {
+            padding: 32px;
+            overflow-y: auto;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .modal-body h3 {
+            color: var(--text-main);
+            margin: 24px 0 8px 0;
+            font-size: 18px;
+        }
+
+        .modal-body p {
+            margin-bottom: 16px;
+        }
+
+        .modal-body ul {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .modal-body li {
+            margin-bottom: 6px;
+        }
+
+        .modal-body .updated {
+            font-style: italic;
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-8px) translateX(4px); }
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+                padding: 40px 0;
+            }
+            .tagline {
+                align-self: center;
+            }
+            .cta-group {
+                justify-content: center;
+            }
+            .hero-right {
+                order: -1;
+            }
+            .float-card-1 { left: 10px; }
+            .float-card-2 { right: 10px; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 38px;
+            }
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <img src="icon.png" alt="Anchor Logo" class="logo-img">
+                <span class="logo-text">Anchor</span>
+            </a>
+            <nav>
+                <a href="#features" class="nav-link">Recursos</a>
+                <span class="nav-link" onclick="openModal('privacy-modal')">Privacidade</span>
+                <span class="nav-link" onclick="openModal('terms-modal')">Termos de Uso</span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SEÇÃO HERO -->
+    <section class="container hero">
+        <div class="hero-left">
+            <span class="tagline">Disponível em Breve na App Store</span>
+            <h1 class="hero-title">Ancore a sua mente no momento presente.</h1>
+            <p class="hero-desc">
+                O Anchor é um aplicativo de bem-estar completo, offline e totalmente privado. Gerencie a ansiedade, mapeie seu humor e aprenda a desacelerar no seu próprio ritmo.
+            </p>
+            <div class="cta-group">
+                <a href="#" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,22C14.32,22.05 13.89,21.24 12.37,21.24C10.84,21.24 10.37,21.97 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.1,16.67C20.08,16.74 19.67,18.11 18.71,19.5M15.97,4.17C16.63,3.37 17.07,2.28 16.95,1C16,1.04 14.9,1.6 14.24,2.38C13.68,3.04 13.19,4.14 13.34,5.39C14.39,5.47 15.4,4.88 15.97,4.17Z"/></svg>
+                    App Store
+                </a>
+                <span class="btn btn-secondary" onclick="openModal('privacy-modal')">Ver Privacidade</span>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="mockup-container">
+                <img src="icon.png" alt="Anchor App" class="mockup-icon">
+                <h3 class="mockup-title">Anchor</h3>
+                <p class="mockup-subtitle">Calma e Ansiedade Diária</p>
+            </div>
+            <div class="floating-card float-card-1">
+                <span class="floating-card-icon">⚓</span>
+                <span class="floating-card-text">100% Offline & Privado</span>
+            </div>
+            <div class="floating-card float-card-2">
+                <span class="floating-card-icon">🧸</span>
+                <span class="floating-card-text">Balu Guia sua Calma</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO RECURSOS (FEATURES) -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">O que o Anchor oferece</h2>
+            <div class="features-grid">
+                
+                <!-- FEATURE 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon-box fib-1">🔒</div>
+                    <h3 class="feature-title">Privacidade Inegociável</h3>
+                    <p class="feature-desc">
+                        Nenhum dado pessoal, diário ou check-in de humor sai do seu celular. Armazenamento 100% local e seguro no dispositivo. Sem servidores, sem login.
+                    </p>
+                </div>
+
+                <!-- FEATURE 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon-box fib-2">🧠</div>
+                    <h3 class="feature-title">Pontes Cognitivas</h3>
+                    <p class="feature-desc">
+                        O motor inteligente offline do mascote Balu cruza o seu objetivo do onboarding com suas marés e sentimentos diários, gerando conselhos personalizados em tempo real.
+                    </p>
+                </div>
+
+                <!-- FEATURE 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon-box fib-3">🌬️</div>
+                    <h3 class="feature-title">Técnicas de Calma</h3>
+                    <p class="feature-desc">
+                        Práticas cientificamente respaldadas para momentos de sobrecarga: Respiração Profunda, Box Breathing, Areia Zen, Grounding e muito mais.
+                    </p>
+                </div>
+
+                <!-- FEATURE 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon-box fib-4">📝</div>
+                    <h3 class="feature-title">Diário Expressivo</h3>
+                    <p class="feature-desc">
+                        Esvazie o peso dos seus pensamentos com total segurança. Ferramentas interativas de desabafo privado para organizar suas emoções e liberar o estresse.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+            <span class="copyright-text">© 2026 Anchor App. Direitos reservados.</span>
+            <div class="footer-links">
+                <span class="nav-link" onclick="openModal('privacy-modal')">Política de Privacidade</span>
+                <span class="nav-link" onclick="openModal('terms-modal')">Termos de Uso</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: POLÍTICA DE PRIVACIDADE -->
+    <div id="privacy-modal" class="modal-overlay" onclick="closeModalOnOverlay(event)">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Política de Privacidade</h2>
+                <button class="modal-close" onclick="closeModal('privacy-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <span class="updated">Última atualização: Maio de 2026</span>
+
+                <h3>1. Quem Somos</h3>
+                <p>O Anchor é um aplicativo de autocuidado e autorregulação emocional. Não somos um serviço médico, psicológico ou psiquiátrico. O app é uma ferramenta de apoio e não substitui acompanhamento profissional.</p>
+
+                <h3>2. Dados Que Coletamos</h3>
+                <p>O Anchor foi projetado com privacidade em primeiro lugar. Todos os seus dados ficam armazenados exclusivamente no seu dispositivo:</p>
+                <ul>
+                    <li>Check-ins de humor e ansiedade</li>
+                    <li>Entradas do diário</li>
+                    <li>Sessões de técnicas utilizadas</li>
+                    <li>Preferências pessoais (nome, tom, foco)</li>
+                    <li>Plano de apoio (contatos de crise)</li>
+                </ul>
+                <p>Nenhum desses dados é enviado para servidores externos, compartilhado com terceiros ou utilizado para fins publicitários.</p>
+
+                <h3>3. Armazenamento Local</h3>
+                <p>Utilizamos SQLite (banco de dados local) e AsyncStorage para persistir seus dados no dispositivo. Dados sensíveis como status de assinatura são protegidos via SecureStore (criptografia do sistema operacional).</p>
+
+                <h3>4. Compartilhamento de Dados</h3>
+                <p>Não compartilhamos, vendemos ou transferimos seus dados pessoais para nenhuma entidade. Ponto final.</p>
+
+                <h3>5. Serviços de Terceiros</h3>
+                <p>O Anchor utiliza serviços de compra in-app das lojas oficiais (Apple App Store e Google Play Store) para processar assinaturas. Essas transações são gerenciadas exclusivamente pela Apple ou Google, conforme suas respectivas políticas de privacidade.</p>
+
+                <h3>6. Exclusão de Dados</h3>
+                <p>Você pode apagar todos os seus dados a qualquer momento em Configurações → "Apagar tudo e recomeçar". Ao desinstalar o app, todos os dados locais são automaticamente removidos.</p>
+
+                <h3>7. Segurança</h3>
+                <p>Como os dados ficam apenas no seu dispositivo, a segurança depende das proteções do seu aparelho (PIN, biometria, criptografia de disco). Recomendamos manter seu dispositivo protegido.</p>
+
+                <h3>8. Crianças</h3>
+                <p>O Anchor não é destinado a menores de 13 anos. Não coletamos intencionalmente dados de crianças.</p>
+
+                <h3>9. Contato</h3>
+                <p>Para dúvidas sobre esta política, entre em contato pelo e-mail: contatoanchorapp@gmail.com</p>
+
+                <h3>10. Alterações</h3>
+                <p>Esta política pode ser atualizada periodicamente. Alterações significativas serão comunicadas através do próprio aplicativo.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: TERMOS DE USO -->
+    <div id="terms-modal" class="modal-overlay" onclick="closeModalOnOverlay(event)">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Termos de Uso</h2>
+                <button class="modal-close" onclick="closeModal('terms-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <span class="updated">Última atualização: Maio de 2026</span>
+
+                <h3>1. Aceitação dos Termos</h3>
+                <p>Ao utilizar o Anchor, você concorda com estes Termos de Uso. Caso não concorde, por favor não utilize o aplicativo.</p>
+
+                <h3>2. Natureza do Serviço</h3>
+                <p>O Anchor é uma ferramenta de autocuidado e autorregulação emocional. Ele oferece técnicas de respiração, diário emocional, check-ins de humor e exercícios de relaxamento.</p>
+                <p><strong>O Anchor NÃO é um serviço médico, psicológico ou psiquiátrico. Ele não realiza diagnósticos, não prescreve tratamentos e não substitui acompanhamento profissional de saúde mental.</strong></p>
+
+                <h3>3. Situações de Crise</h3>
+                <p>Se você ou alguém que você conhece estiver em crise emocional ou pensando em se machucar, procure ajuda profissional imediatamente:</p>
+                <ul>
+                    <li>CVV (Centro de Valorização da Vida): 188</li>
+                    <li>SAMU: 192</li>
+                    <li>Bombeiros: 193</li>
+                </ul>
+                <p>O Anchor oferece um botão SOS com recursos de apoio, mas isso não substitui atendimento profissional de emergência.</p>
+
+                <h3>4. Conta e Assinatura</h3>
+                <p>O Anchor oferece um período de teste gratuito de 7 dias. Após esse período, é necessário assinar o plano Premium para continuar utilizando todas as funcionalidades.</p>
+                <p>A assinatura é processada pela Apple App Store ou Google Play Store, conforme a plataforma do seu dispositivo. O cancelamento deve ser feito através da loja correspondente.</p>
+
+                <h3>5. Renovação e Cancelamento</h3>
+                <p>A assinatura é renovada automaticamente ao final de cada período, a menos que você cancele pelo menos 24 horas antes do término do período atual. Você pode gerenciar e cancelar sua assinatura nas configurações da loja do seu dispositivo.</p>
+
+                <h3>6. Dados e Privacidade</h3>
+                <p>Todos os dados são armazenados localmente no seu dispositivo. Para mais informações, consulte nossa Política de Privacidade.</p>
+
+                <h3>7. Propriedade Intelectual</h3>
+                <p>Todo o conteúdo do Anchor (textos, técnicas, design, código e marca) é protegido por direitos autorais. A reprodução sem autorização é proibida.</p>
+
+                <h3>8. Limitação de Responsabilidade</h3>
+                <p>O Anchor é fornecido "como está". Não garantimos resultados específicos de saúde mental. O uso do aplicativo é de sua inteira responsabilidade. Em nenhuma circunstância seremos responsáveis por danos diretos, indiretos ou consequenciais decorrentes do uso do app.</p>
+
+                <h3>9. Alterações nos Termos</h3>
+                <p>Podemos atualizar estes termos periodicamente. Alterações significativas serão comunicadas através do aplicativo. O uso continuado do app após alterações constitui aceitação dos novos termos.</p>
+
+                <h3>10. Contato</h3>
+                <p>Para dúvidas sobre estes termos, entre em contato: contatoanchorapp@gmail.com</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIC DE CONTROLE DO MODAL -->
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOnOverlay(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
